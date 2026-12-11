@@ -46,6 +46,17 @@ templates:
     numero: {regex: '1\d{7}', box: [0.50, 0.00, 1.00, 0.20], barcode: true, scale: 3}
     nome:   {label: '10\s*-?\s*Nome', box: [0.00, 0.08, 0.60, 0.33], scale: 3}
 
+  # Fica depois da GEAP: as duas têm nº de 8 dígitos com código de barras.
+  - id: mediservice_consulta
+    convenio: Mediservice
+    tipo: consulta
+    ans: "333689"
+    detect: {all: [ONSULT], any: [MEDISERVICE, MEDISERV, "333689"]}
+    # campo 2 (Nº Guia no Prestador) vem só como código de barras (Code 39), com o mesmo
+    # valor do campo 3 (8 dígitos). O OCR do campo 3 é a reserva.
+    numero: {regex: '\d{8}', box: [0.12, 0.17, 0.45, 0.28], barcode: true}
+    nome:   {label: '(?<!\d)7\s*-?\s*Nome', box: [0.00, 0.30, 0.78, 0.45]}
+
   - id: porto_sadt
     convenio: Porto
     tipo: sadt

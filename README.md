@@ -84,6 +84,7 @@ Mostra o que foi lido em cada página e os pacotes que seriam gerados.
 |---|---|---|
 | Bradesco consulta | 10 dígitos (`19…`) | código de barras |
 | SulAmérica consulta | 10 dígitos (hoje `77…`) | OCR |
+| Mediservice consulta | 8 dígitos (hoje `3…`) | código de barras |
 | GEAP consulta | 8 dígitos (`1…`) | código de barras |
 | GEAP SP/SADT | 8 dígitos (`1…`) | código de barras |
 | Porto SP/SADT | 8 dígitos | OCR |

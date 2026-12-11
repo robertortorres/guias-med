@@ -99,14 +99,20 @@ def clean_name(raw: str) -> str:
     return " ".join(words)
 
 
+PARTICULAS = {"DE", "DA", "DO", "DOS", "DAS", "E"}
+
+
 def short_name(full: str) -> str:
-    """Primeiro + último nome, em Title Case (regra usada nos lotes)."""
+    """Primeiro + último nome, em Title Case (regra usada nos lotes).
+    O último nome pula partículas e iniciais soltas: "ANA CLAUDIA SANTOS DE O" -> "Ana Santos"."""
     parts = clean_name(full).split()
     if not parts:
         return ""
     if len(parts) == 1:
         return parts[0].title()
-    return f"{parts[0].title()} {parts[-1].title()}"
+    rest = [w for w in parts[1:] if w not in PARTICULAS and len(w) > 1]
+    last = rest[-1] if rest else parts[-1]
+    return f"{parts[0].title()} {last.title()}"
 
 
 # --------------------------------------------------------------------------- orientação

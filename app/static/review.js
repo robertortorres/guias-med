@@ -22,10 +22,15 @@
   const limpaNome = (s) => semAcento(s).toUpperCase().replace(/[^A-Z ]/g, ' ')
     .split(/\s+/).filter((w) => w.length > 1 || w === 'E').join(' ');
   const titulo = (w) => w.charAt(0) + w.slice(1).toLowerCase();
+  // mesma regra do servidor (pipeline.short_name): o último nome pula partículas e iniciais soltas
+  const PARTICULAS = new Set(['DE', 'DA', 'DO', 'DOS', 'DAS', 'E']);
   const nomeCurto = (full) => {
     const p = limpaNome(full).split(' ').filter(Boolean);
     if (!p.length) return '';
-    return p.length === 1 ? titulo(p[0]) : `${titulo(p[0])} ${titulo(p[p.length - 1])}`;
+    if (p.length === 1) return titulo(p[0]);
+    const resto = p.slice(1).filter((w) => !PARTICULAS.has(w) && w.length > 1);
+    const ultimo = resto.length ? resto[resto.length - 1] : p[p.length - 1];
+    return `${titulo(p[0])} ${titulo(ultimo)}`;
   };
   const nomeArquivo = (p) => {
     const padrao = lote.nomes_arquivo[p.tipo] || '{numero} - {nome}';
